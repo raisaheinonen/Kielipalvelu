@@ -1081,6 +1081,8 @@ translations[lang].selectCountry;
 
 const savedLanguage = localStorage.getItem("siteLanguage") || "en";
 
+    console.log("Tallennettu kieli:", savedLanguage);
+
 document.getElementById("site-language").value = savedLanguage;
 document.getElementById("site-language").dispatchEvent(new Event("change"));
     
