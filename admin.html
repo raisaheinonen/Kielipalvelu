@@ -609,8 +609,13 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
 
     console.log(premiumData[1]);
 
+    alert(JSON.stringify(premiumData[1]));
+
+
     const premiumLeadCount =
         premiumData.length - 1;
+
+    window.premiumLeadsData = premiumData;
 
     document.querySelector(
 '[data-filter="premium-leads"]'
@@ -1087,6 +1092,15 @@ this.classList.add("active");
                 show =
                 card.dataset.premiuminterest === "yes";
             }
+
+            if(
+    filter === "premium-leads"
+){
+    alert(
+        "Premium-liidit löytyvät PremiumLeads-taulukosta. Rakennetaan seuraavaksi oma lista niille."
+    );
+    return;
+}
 
             if(
     filter === "pending"
