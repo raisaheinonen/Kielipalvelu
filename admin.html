@@ -609,6 +609,13 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
     const premiumLeadCount =
         premiumData.length - 1;
 
+    document.getElementById("admin-stats").innerHTML += `
+<div class="stat-card">
+    <strong>${premiumLeadCount}</strong><br>
+    Premium-liidejä
+</div>
+`;
+
     console.log(
         "Premium-liidejä:",
         premiumLeadCount
