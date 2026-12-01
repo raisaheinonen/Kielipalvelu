@@ -1056,50 +1056,6 @@ this.classList.add("active");
         const filter =
         this.dataset.filter;
 
-         if(
-    filter === "premium-leads"
-){
-
-    const container =
-    document.getElementById("pending-companies");
-
-    container.innerHTML = "";
-
-    window.premiumLeadsData
-    .slice(1)
-    .forEach(lead => {
-
-        const card =
-        document.createElement("div");
-
-        card.classList.add("company-card");
-
-        card.innerHTML = `
-        <h3>${lead[0] || "-"}</h3>
-
-        <p>
-        <strong>Tyyppi:</strong>
-        ${lead[46] || "-"}
-        </p>
-
-        <p>
-        <strong>Sähköposti:</strong>
-        ${lead[4] || "-"}
-        </p>
-
-        <p>
-        <strong>Puhelin:</strong>
-        ${lead[5] || "-"}
-        </p>
-        `;
-
-        container.appendChild(card);
-
-    });
-
-    return;
-}
-
         document
         .querySelectorAll(".company-card")
         .forEach(card => {
