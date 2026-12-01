@@ -612,6 +612,11 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
     const premiumLeadCount =
         premiumData.length - 1;
 
+    document.querySelector(
+'[data-filter="premium-leads"]'
+).innerHTML =
+`⭐ Premium-liidit (${premiumLeadCount})`;
+
     window.premiumLeadCount =
     premiumLeadCount;
 
