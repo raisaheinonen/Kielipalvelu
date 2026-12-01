@@ -1107,16 +1107,15 @@ if(
 if(
     filter === "premium-interested"
 ){
+    show =
+    card.dataset.premiumfollowupstatus === "kiinnostunut";
+}
 
-    if(
+if(
     filter === "premium-active"
 ){
     show =
     card.dataset.premiumstatus === "active";
-}
-    
-    show =
-    card.dataset.premiumfollowupstatus === "kiinnostunut";
 }
 
             card.style.display =
