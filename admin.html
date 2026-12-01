@@ -1056,41 +1056,7 @@ this.classList.add("active");
         const filter =
         this.dataset.filter;
 
-        document
-        .querySelectorAll(".company-card")
-        .forEach(card => {
-
-            let show = false;
-
-            if(
-                filter === "missing-logo"
-            ){
-                show =
-                card.dataset.logo === "no";
-            }
-
-            if(
-                filter === "missing-website"
-            ){
-                show =
-                card.dataset.website === "no";
-            }
-
-            if(
-                filter === "missing-finnish"
-            ){
-                show =
-                card.dataset.finnish === "no";
-            }
-
-            if(
-                filter === "premium-interest"
-            ){
-                show =
-                card.dataset.premiuminterest === "yes";
-            }
-
-            if(
+         if(
     filter === "premium-leads"
 ){
 
@@ -1133,6 +1099,40 @@ this.classList.add("active");
 
     return;
 }
+
+        document
+        .querySelectorAll(".company-card")
+        .forEach(card => {
+
+            let show = false;
+
+            if(
+                filter === "missing-logo"
+            ){
+                show =
+                card.dataset.logo === "no";
+            }
+
+            if(
+                filter === "missing-website"
+            ){
+                show =
+                card.dataset.website === "no";
+            }
+
+            if(
+                filter === "missing-finnish"
+            ){
+                show =
+                card.dataset.finnish === "no";
+            }
+
+            if(
+                filter === "premium-interest"
+            ){
+                show =
+                card.dataset.premiuminterest === "yes";
+            }
 
             if(
     filter === "pending"
