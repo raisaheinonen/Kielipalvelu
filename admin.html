@@ -547,12 +547,6 @@ Hylätyt (<span id="rejected-filter-count">0</span>)
 
 <div class="admin-content">
 
-    <h2 id="premium-leads-title" style="display:none;">
-⭐ Premium-liidit
-</h2>
-
-<div id="premium-leads-container"></div>
-
 
 <div id="pending-companies"></div>
 
@@ -618,6 +612,9 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
     const premiumLeadCount =
         premiumData.length - 1;
 
+    window.premiumLeadCount =
+    premiumLeadCount;
+
     document.getElementById("admin-stats").innerHTML += `
 <div class="stat-card">
     <strong>${premiumLeadCount}</strong><br>
@@ -629,20 +626,6 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
         "Premium-liidejä:",
         premiumLeadCount
     );
-
-    const premiumContainer =
-document.getElementById("premium-leads-container");
-
-if (premiumLeadCount > 0) {
-
-    document.getElementById(
-        "premium-leads-title"
-    ).style.display = "block";
-
-    premiumContainer.innerHTML =
-    `Löytyi ${premiumLeadCount} Premium-liidiä`;
-
-}
 
 });
 
@@ -980,7 +963,7 @@ ${waitingPremiumReplyCount > 0 ? `
 ` : ""}
 
 <div class="todo-card" data-filter="premium-interested">
-⭐ Premium kiinnostunut (${premiumInterestedCount})
+⭐ Premium kiinnostunut (${window.premiumLeadCount || 0})
 </div>
 
 <div class="todo-card premium-active" data-filter="premium-active">
