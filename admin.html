@@ -1071,6 +1071,13 @@ this.classList.add("active");
         const filter =
         this.dataset.filter;
 
+        if(filter === "premium-leads"){
+
+    console.log(window.premiumLeadsData);
+
+    return;
+}
+
         document
         .querySelectorAll(".company-card")
         .forEach(card => {
