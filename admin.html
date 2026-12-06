@@ -886,6 +886,17 @@ companies.filter(company =>
     company.premiumStatus === "active"
 ).length;
 
+    const premiumPotentialCount =
+companies.filter(company =>
+
+    company.status === "hyväksytty" &&
+
+    company.premiumStatus !== "active" &&
+
+    company.premiumFollowupStatus !== "kiinnostunut"
+
+).length;
+
 const totalCompanyCount =
 companies.length;
 
@@ -979,6 +990,10 @@ ${waitingPremiumReplyCount > 0 ? `
 
 <div class="todo-card premium-active" data-filter="premium-active">
 ⭐ Premium aktiivinen (${premiumActiveCount})
+</div>
+
+<div class="todo-card" data-filter="premium-potential">
+⭐ Premium-potentiaali (${premiumPotentialCount})
 </div>
 
 <div class="todo-card" data-filter="premium-expiring">
