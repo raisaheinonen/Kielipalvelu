@@ -1133,6 +1133,18 @@ if(
     card.dataset.premiumstatus === "active";
 }
 
+            if(
+    filter === "premium-potential"
+){
+    show =
+
+    card.dataset.status === "hyväksytty" &&
+
+    card.dataset.premiumstatus !== "active" &&
+
+    card.dataset.premiumfollowupstatus !== "kiinnostunut";
+}
+
             card.style.display =
             show ? "" : "none";
 
