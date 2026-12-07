@@ -617,6 +617,36 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
 
     window.premiumLeadsData = premiumData;
 
+    const premiumContainer =
+document.getElementById("premium-leads-container");
+
+premiumContainer.innerHTML = "";
+
+premiumData.slice(1).forEach(lead => {
+
+    premiumContainer.innerHTML += `
+        <div class="company-card">
+            <h3>${lead[0] || "-"}</h3>
+
+            <p>
+            <strong>Tyyppi:</strong>
+            ${lead[46] || "-"}
+            </p>
+
+            <p>
+            <strong>Sähköposti:</strong>
+            ${lead[4] || "-"}
+            </p>
+
+            <p>
+            <strong>Puhelin:</strong>
+            ${lead[5] || "-"}
+            </p>
+        </div>
+    `;
+
+});
+
     document.querySelector(
 '[data-filter="premium-leads"]'
 ).innerHTML =
