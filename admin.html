@@ -662,9 +662,45 @@ document
 .querySelectorAll(".save-premium-note")
 .forEach(button => {
 
-    button.addEventListener("click", function(){
+    function savePremiumNote(button){
 
-        alert("Nappi toimii");
+    const companyName =
+    button.dataset.company;
+
+    const notes =
+    button.previousElementSibling.value;
+
+     fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+
+        method: "POST",
+
+        body: JSON.stringify({
+
+            action: "updatePremiumLeadNotes",
+
+            companyName: companyName,
+
+            adminNotes: notes
+
+        })
+
+    })
+    .then(response => response.json())
+    .then(result => {
+
+        if(result.success){
+
+            alert("Muistiinpano tallennettu");
+
+        } else {
+
+            alert("Tallennus epäonnistui");
+
+        }
+
+    });
+
+}
 
         const companyName =
         this.dataset.company;
