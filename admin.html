@@ -630,7 +630,7 @@ lead
 );
 
     premiumContainer.innerHTML += `
-        <div class="company-card">
+        <div class="company-card premium-card">
             <h3>${lead[0] || "-"}</h3>
 
             <p>23: ${lead[23]}</p>
@@ -1131,7 +1131,10 @@ window.premiumLeadsData
 .forEach(lead => {
 
     premiumContainer.innerHTML += `
-        <div class="company-card">
+        <div class="company-card" style="
+border-left:6px solid #d4a017;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+">
         <h3>${lead[0] || "-"}</h3>
 
             <p>
@@ -1173,6 +1176,8 @@ style="width:100%;min-height:80px;"
 placeholder="Kirjoita omat muistiinpanot tähän...">
 ${lead[48] || ""}
 </textarea>
+
+<p>Indeksi48=${lead[48]}</p>
 
         </div>
     `;
