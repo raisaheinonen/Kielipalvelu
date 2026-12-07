@@ -1167,6 +1167,7 @@ ${new Date(lead[9]).toLocaleString("fi-FI")}
 
 <textarea
 class="premium-notes"
+oninput="resetPremiumSaveButton(this)"
 data-company="${lead[0]}"
 style="width:100%;min-height:80px;"
 placeholder="Kirjoita omat muistiinpanot tähän...">${lead[48] || ""}</textarea>
@@ -2834,14 +2835,10 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
         if(result.success){
 
     button.textContent =
-    "Tallennettu ✓";
+    "✓ Tallennettu";
 
-    setTimeout(() => {
-
-        button.textContent =
-        "Tallenna muistiinpano";
-
-    }, 2000);
+    button.style.background =
+    "#2e7d32";
 
 } else {
 
