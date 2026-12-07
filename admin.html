@@ -1112,6 +1112,38 @@ this.classList.add("active");
     document.getElementById("premium-leads-container").style.display = "block";
     document.getElementById("pending-companies").style.display = "none";
 
+            const premiumContainer =
+document.getElementById("premium-leads-container");
+
+premiumContainer.innerHTML = "";
+
+window.premiumLeadsData
+.slice(1)
+.forEach(lead => {
+
+    premiumContainer.innerHTML += `
+        <div class="company-card">
+            <h3>${lead[0] || "-"}</h3>
+
+            <p>
+            <strong>Tyyppi:</strong>
+            ${lead[46] || "-"}
+            </p>
+
+            <p>
+            <strong>Sähköposti:</strong>
+            ${lead[4] || "-"}
+            </p>
+
+            <p>
+            <strong>Puhelin:</strong>
+            ${lead[5] || "-"}
+            </p>
+        </div>
+    `;
+
+});
+
     return;
 }
 
