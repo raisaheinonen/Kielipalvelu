@@ -1074,6 +1074,22 @@ this.classList.add("active");
         const filter =
         this.dataset.filter;
 
+        if(
+    filter === "premium-leads"
+){
+
+    document.getElementById("premium-leads-title").style.display = "block";
+    document.getElementById("premium-leads-container").style.display = "block";
+    document.getElementById("pending-companies").style.display = "none";
+
+    return;
+}
+
+document.getElementById("premium-leads-title").style.display = "none";
+document.getElementById("premium-leads-container").style.display = "none";
+document.getElementById("pending-companies").style.display = "block";
+
+
         document
         .querySelectorAll(".company-card")
         .forEach(card => {
