@@ -1132,7 +1132,7 @@ window.premiumLeadsData
 
     premiumContainer.innerHTML += `
         <div class="company-card">
-            <h3>TESTI-MUUTOS ${lead[0] || "-"}</h3>
+        <h3>${lead[0] || "-"}</h3>
 
             <p>
             <strong>Tyyppi:</strong>
@@ -1163,6 +1163,17 @@ ${new Date(lead[9]).toLocaleString("fi-FI")}
             <strong>Puhelin:</strong>
             ${lead[5] || "-"}
             </p>
+
+            <p>
+<strong>Muistiinpanot:</strong>
+</p>
+
+<textarea
+style="width:100%;min-height:80px;"
+placeholder="Kirjoita omat muistiinpanot tähän...">
+${lead[48] || ""}
+</textarea>
+
         </div>
     `;
 
