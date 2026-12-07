@@ -1172,12 +1172,16 @@ ${new Date(lead[9]).toLocaleString("fi-FI")}
 </p>
 
 <textarea
+class="premium-notes"
+data-company="${lead[0]}"
 style="width:100%;min-height:80px;"
-placeholder="Kirjoita omat muistiinpanot tähän...">
-${lead[48] || ""}
-</textarea>
+placeholder="Kirjoita omat muistiinpanot tähän...">${lead[48] || ""}</textarea>
 
-<p>Indeksi48=${lead[48]}</p>
+<button
+class="save-premium-note"
+data-company="${lead[0]}">
+Tallenna muistiinpano
+</button>
 
         </div>
     `;
