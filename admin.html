@@ -624,6 +624,48 @@ premiumContainer.innerHTML = "";
 
 premiumData.slice(1).forEach(lead => {
 
+    document
+.querySelectorAll(".save-premium-note")
+.forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        const companyName =
+        this.dataset.company;
+
+        const notes =
+        this.previousElementSibling.value;
+
+        fetch("SINUN_APPS_SCRIPT_URL", {
+
+            method: "POST",
+
+            body: JSON.stringify({
+
+                action: "updatePremiumLeadNotes",
+
+                companyName: companyName,
+
+                adminNotes: notes
+
+            })
+
+        })
+        .then(response => response.json())
+        .then(result => {
+
+            if(result.success){
+                alert("Muistiinpano tallennettu");
+            } else {
+                alert("Tallennus epäonnistui");
+            }
+
+        });
+
+    });
+
+});
+
     console.log(
 "PREMIUM LEAD",
 lead
