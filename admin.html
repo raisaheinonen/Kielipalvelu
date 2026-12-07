@@ -2833,13 +2833,23 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
 
         if(result.success){
 
-            alert("Muistiinpano tallennettu");
+    button.textContent =
+    "Tallennettu ✓";
 
-        } else {
+    setTimeout(() => {
 
-            alert("Tallennus epäonnistui");
+        button.textContent =
+        "Tallenna muistiinpano";
 
-        }
+    }, 2000);
+
+} else {
+
+    button.textContent =
+    "Tallennus epäonnistui";
+
+}
+
 
     });
 
