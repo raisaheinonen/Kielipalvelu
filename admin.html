@@ -635,10 +635,6 @@ lead
         <div class="company-card premium-card">
             <h3>${lead[0] || "-"}</h3>
 
-            <p>23: ${lead[23]}</p>
-            <p>24: ${lead[24]}</p>
-            <p>25: ${lead[25]}</p>
-
             <p>
             <strong>Tyyppi:</strong>
             23=${lead[23]} | 24=${lead[24]} | 25=${lead[25]}
@@ -649,94 +645,12 @@ lead
             ${lead[5] || "-"}
             </p>
 
-            <p>
-<strong>Muistiinpano-indeksi:</strong>
-${lead[47]}
-</p>
         </div>
     `;
 
 });
 
-document
-.querySelectorAll(".save-premium-note")
-.forEach(button => {
-
-    function savePremiumNote(button){
-
-    const companyName =
-    button.dataset.company;
-
-    const notes =
-    button.previousElementSibling.value;
-
-     fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
-
-        method: "POST",
-
-        body: JSON.stringify({
-
-            action: "updatePremiumLeadNotes",
-
-            companyName: companyName,
-
-            adminNotes: notes
-
-        })
-
-    })
-    .then(response => response.json())
-    .then(result => {
-
-        if(result.success){
-
-            alert("Muistiinpano tallennettu");
-
-        } else {
-
-            alert("Tallennus epäonnistui");
-
-        }
-
-    });
-
 }
-
-        const companyName =
-        this.dataset.company;
-
-        console.log("Tallenna painettu", companyName);
-
-        const notes =
-        this.previousElementSibling.value;
-
-        fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
-
-            method: "POST",
-
-            body: JSON.stringify({
-
-                action: "updatePremiumLeadNotes",
-
-                companyName: companyName,
-
-                adminNotes: notes
-
-            })
-
-        })
-        .then(response => response.json())
-        .then(result => {
-
-            if(result.success){
-                alert("Muistiinpano tallennettu");
-            } else {
-                alert("Tallennus epäonnistui");
-            }
-
-        });
-
-    });
 
 });
     
@@ -2897,7 +2811,41 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
 
     function savePremiumNote(button){
 
-    alert("Nappi toimii");
+    const companyName =
+    button.dataset.company;
+
+    const notes =
+    button.previousElementSibling.value;
+
+    fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+
+        method: "POST",
+
+        body: JSON.stringify({
+
+            action: "updatePremiumLeadNotes",
+
+            companyName: companyName,
+
+            adminNotes: notes
+
+        })
+
+    })
+    .then(response => response.json())
+    .then(result => {
+
+        if(result.success){
+
+            alert("Muistiinpano tallennettu");
+
+        } else {
+
+            alert("Tallennus epäonnistui");
+
+        }
+
+    });
 
 }
 
