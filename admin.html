@@ -624,7 +624,41 @@ premiumContainer.innerHTML = "";
 
 premiumData.slice(1).forEach(lead => {
 
-    document
+    
+
+    console.log(
+"PREMIUM LEAD",
+lead
+);
+
+    premiumContainer.innerHTML += `
+        <div class="company-card premium-card">
+            <h3>${lead[0] || "-"}</h3>
+
+            <p>23: ${lead[23]}</p>
+            <p>24: ${lead[24]}</p>
+            <p>25: ${lead[25]}</p>
+
+            <p>
+            <strong>Tyyppi:</strong>
+            23=${lead[23]} | 24=${lead[24]} | 25=${lead[25]}
+            </p>
+
+            <p>
+            <strong>Puhelin:</strong>
+            ${lead[5] || "-"}
+            </p>
+
+            <p>
+<strong>Muistiinpano-indeksi:</strong>
+${lead[47]}
+</p>
+        </div>
+    `;
+
+});
+
+document
 .querySelectorAll(".save-premium-note")
 .forEach(button => {
 
@@ -669,39 +703,7 @@ premiumData.slice(1).forEach(lead => {
     });
 
 });
-
-    console.log(
-"PREMIUM LEAD",
-lead
-);
-
-    premiumContainer.innerHTML += `
-        <div class="company-card premium-card">
-            <h3>${lead[0] || "-"}</h3>
-
-            <p>23: ${lead[23]}</p>
-            <p>24: ${lead[24]}</p>
-            <p>25: ${lead[25]}</p>
-
-            <p>
-            <strong>Tyyppi:</strong>
-            23=${lead[23]} | 24=${lead[24]} | 25=${lead[25]}
-            </p>
-
-            <p>
-            <strong>Puhelin:</strong>
-            ${lead[5] || "-"}
-            </p>
-
-            <p>
-<strong>Muistiinpano-indeksi:</strong>
-${lead[47]}
-</p>
-        </div>
-    `;
-
-});
-
+    
     document.querySelector(
 '[data-filter="premium-leads"]'
 ).innerHTML =
