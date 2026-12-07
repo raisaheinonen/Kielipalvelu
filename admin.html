@@ -2852,7 +2852,17 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
 
 }
 
+function resetPremiumSaveButton(textarea){
 
+    const button =
+    textarea.nextElementSibling;
+
+    button.textContent =
+    "Tallenna muistiinpano";
+
+    button.style.background = "";
+
+}
 
 </script>
 
