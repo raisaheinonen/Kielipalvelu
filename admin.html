@@ -635,12 +635,6 @@ lead
         <div class="company-card premium-card">
             <h3>${lead[0] || "-"}</h3>
 
-            <button class="premium-details-btn">
-Näytä tiedot
-</button>
-
-<div class="premium-details" style="display:none;">
-
             <p>
 <strong>Tyyppi:</strong>
 ${lead[23] || "-"}
@@ -656,6 +650,47 @@ ${lead[24] || "-"}
             <strong>Puhelin:</strong>
             ${lead[5] || "-"}
             </p>
+
+            <button class="premium-details-btn">
+Näytä tiedot
+</button>
+
+<div class="premium-details" style="display:none;">
+
+<p>
+<strong>Maa:</strong>
+${lead[1] || "-"}
+</p>
+
+<p>
+<strong>Kaupunki:</strong>
+${lead[2] || "-"}
+</p>
+
+<p>
+<strong>Palvelu:</strong>
+${lead[3] || "-"}
+</p>
+
+<p>
+<strong>Toiminta-alue:</strong>
+${lead[10] || "-"}
+</p>
+
+<p>
+<strong>Osoite:</strong>
+${lead[11] || "-"}
+</p>
+
+<p>
+<strong>Kielet:</strong>
+${lead[16] || "-"}
+</p>
+
+<p>
+<strong>Kuvaus:</strong>
+${lead[7] || "-"}
+</p>
             
             </div>
 
