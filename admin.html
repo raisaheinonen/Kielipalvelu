@@ -691,6 +691,20 @@ ${lead[16] || "-"}
 <strong>Kuvaus:</strong>
 ${lead[7] || "-"}
 </p>
+
+<p><strong>Maa:</strong> ${lead[1] || "-"}</p>
+
+<p><strong>Kaupunki:</strong> ${lead[2] || "-"}</p>
+
+<p><strong>Palvelu:</strong> ${lead[3] || "-"}</p>
+
+<p><strong>Toiminta-alue:</strong> ${lead[10] || "-"}</p>
+
+<p><strong>Osoite:</strong> ${lead[11] || "-"}</p>
+
+<p><strong>Kielet:</strong> ${lead[16] || "-"}</p>
+
+<p><strong>Kuvaus:</strong> ${lead[7] || "-"}</p>
             
             </div>
 
@@ -1534,8 +1548,9 @@ ${sentDate}
 </p>
 
 
-<button class="details-btn">
-    Näytä tiedot
+<button
+onclick="togglePremiumDetails(this)">
+Näytä tiedot
 </button>
 
 <div class="details-section" style="display:none;">
@@ -2927,6 +2942,7 @@ function resetPremiumSaveButton(textarea){
     button.style.background = "";
 
 }
+    
 
     function savePremiumStatus(select){
 
@@ -2962,6 +2978,29 @@ function resetPremiumSaveButton(textarea){
         }
 
     });
+
+}
+
+    function togglePremiumDetails(button){
+
+    const details =
+    button.nextElementSibling;
+
+    if(details.style.display === "none"){
+
+        details.style.display = "block";
+
+        button.textContent =
+        "Piilota tiedot";
+
+    } else {
+
+        details.style.display = "none";
+
+        button.textContent =
+        "Näytä tiedot";
+
+    }
 
 }
 
