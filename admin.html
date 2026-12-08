@@ -636,9 +636,15 @@ lead
             <h3>${lead[0] || "-"}</h3>
 
             <p>
-            <strong>Tyyppi:</strong>
-            23=${lead[23]} | 24=${lead[24]} | 25=${lead[25]}
-            </p>
+<strong>Tyyppi:</strong>
+${lead[23] || "-"}
+</p>
+
+<p>
+<strong>Lähde:</strong>
+${lead[24] || "-"}
+</p>
+
 
             <p>
             <strong>Puhelin:</strong>
