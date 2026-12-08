@@ -1165,7 +1165,9 @@ ${new Date(lead[9]).toLocaleString("fi-FI")}
 <strong>Status:</strong>
 </p>
 
-<select>
+<select
+onchange="savePremiumStatus(this)"
+data-company="${lead[0]}">
 <option>Uusi</option>
 <option>Kontaktoitu</option>
 <option>Kiinnostunut</option>
@@ -2874,6 +2876,43 @@ function resetPremiumSaveButton(textarea){
     "Tallenna muistiinpano";
 
     button.style.background = "";
+
+}
+
+    function savePremiumStatus(select){
+
+    const companyName =
+    select.dataset.company;
+
+    const leadStatus =
+    select.value;
+
+    fetch("SAMA_APPS_SCRIPT_URL", {
+
+        method: "POST",
+
+        body: JSON.stringify({
+
+            action: "updatePremiumLeadStatus",
+
+            companyName: companyName,
+
+            leadStatus: leadStatus
+
+        })
+
+    })
+    .then(response => response.json())
+    .then(result => {
+
+        if(result.success){
+
+            select.style.border =
+            "2px solid #2e7d32";
+
+        }
+
+    });
 
 }
 
