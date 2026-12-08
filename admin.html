@@ -635,6 +635,12 @@ lead
         <div class="company-card premium-card">
             <h3>${lead[0] || "-"}</h3>
 
+            <button class="premium-details-btn">
+Näytä tiedot
+</button>
+
+<div class="premium-details" style="display:none;">
+
             <p>
 <strong>Tyyppi:</strong>
 ${lead[23] || "-"}
@@ -650,6 +656,8 @@ ${lead[24] || "-"}
             <strong>Puhelin:</strong>
             ${lead[5] || "-"}
             </p>
+            
+            </div>
 
         </div>
     `;
