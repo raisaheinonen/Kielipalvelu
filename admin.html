@@ -1460,6 +1460,12 @@ document.getElementById("show-rejected")
 
         card.classList.add("company-card");
 
+        if(
+    String(company.premiumInterest).toLowerCase() === "true"
+){
+    card.style.background = "#fff8dc";
+}
+
         card.dataset.status =
 company.status || "pending";
 
@@ -1526,6 +1532,10 @@ ${company.status === "hyväksytty"
     : company.status === "hylätty"
     ? "🔴 Hylätty"
     : "🟡 Odottaa"}
+
+    ${String(company.premiumInterest).toLowerCase() === "true"
+    ? " | ★ Premium-hakemus"
+    : ""}
 
 </p>
 
