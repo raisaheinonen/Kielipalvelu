@@ -1197,15 +1197,20 @@ box-shadow:0 2px 8px rgba(0,0,0,0.08);
 ${lead[24] || "-"}
 </p>
 
-<p>
-<strong>Yhteyshenkilö:</strong>
-${lead[15] || "-"}
-</p>
+
 
 <p>
 <strong>Lähetetty:</strong>
 ${new Date(lead[9]).toLocaleString("fi-FI")}
 </p>
+
+<button
+class="toggle-details-btn"
+onclick="togglePremiumDetails(this)">
+Näytä tiedot
+</button>
+
+<div class="premium-details" style="display:none;">
 
             <p>
             <strong>Sähköposti:</strong>
@@ -1216,6 +1221,11 @@ ${new Date(lead[9]).toLocaleString("fi-FI")}
             <strong>Puhelin:</strong>
             ${lead[5] || "-"}
             </p>
+
+            <p>
+<strong>Yhteyshenkilö:</strong>
+${lead[15] || "-"}
+</p>
 
             <p>
 <strong>Status:</strong>
