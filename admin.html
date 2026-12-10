@@ -401,6 +401,15 @@ select:focus{
     cursor:pointer;
 }
 
+    .toggle-details-btn{
+    padding:12px 18px;
+    border-radius:14px;
+    border:1px solid #cbd5e1;
+    background:#f8fafc;
+    cursor:pointer;
+    font-weight:600;
+}
+
     .save-company-note{
     padding:12px 18px;
     border-radius:14px;
@@ -664,6 +673,7 @@ ${lead[24] || "-"}
             </p>
 
             <button
+class="toggle-details-btn"
 onclick="togglePremiumDetails(this)">
 Näytä tiedot
 </button>
@@ -3000,7 +3010,7 @@ function resetPremiumSaveButton(textarea){
             select.style.border =
             "2px solid #2e7d32";
 
-        }
+        } 
 
     });
 
@@ -3017,7 +3027,7 @@ function resetPremiumSaveButton(textarea){
         details.style.display = "block";
 
         button.textContent =
-        "Piilota tiedot";
+        " Piilota tiedot";
 
     } else {
 
