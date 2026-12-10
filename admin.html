@@ -2259,7 +2259,25 @@ updatePremiumButtons(company.premiumStatus);
 
         if(detailsBtn){
 
-   detailsBtn.addEventListener("click", function(){
+   if(detailsBtn){
+
+    detailsBtn.addEventListener("click", function(){
+
+        if(detailsSection.style.display === "none"){
+
+            detailsSection.style.display = "block";
+            detailsBtn.textContent = "Piilota tiedot";
+
+        } else {
+
+            detailsSection.style.display = "none";
+            detailsBtn.textContent = "Näytä tiedot";
+
+        }
+
+    });
+
+}
 
     if(detailsSection.style.display === "none"){
 
