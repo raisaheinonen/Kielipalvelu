@@ -269,7 +269,7 @@ Ei, haluan lisätä yritykseni hakemistoon ja hakea Premium-näkyvyyttä
 
 <label>Lisätietoja</label>
 <textarea
-name="description"
+name="newDescription"
 rows="4"
 placeholder="Kerro mitä Premium-näkyvyyttä yrityksellesi toivot."></textarea>
 
@@ -549,7 +549,7 @@ id="longitude">
 
 <label>Yrityksen kuvaus *</label>
 <textarea
-name="description"
+name="newDescription"
 rows="6"
 placeholder="Esim. Suomenkielinen autovuokraamo Costa del Solilla. Palvelemme suomeksi, englanniksi ja espanjaksi."
 required></textarea>
@@ -946,7 +946,9 @@ document.querySelector('[name="email"]')?.value ||
 "",
 
     description:
-    document.querySelector('[name="description"]').value,
+document.querySelector('[name="newDescription"]')?.value ||
+document.querySelector('[name="description"]')?.value ||
+"",
 
 languages:
 Array.from(
