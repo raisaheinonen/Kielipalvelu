@@ -278,7 +278,7 @@ placeholder="Kerro mitä Premium-näkyvyyttä yrityksellesi toivot."></textarea>
     <div id="new-company-fields">
 
 <label>Yrityksen nimi *</label>
-<input type="text" name="companyName" required>
+<input type="text" name="newCompanyName" required>
 
 <label>Maa *</label>
 
@@ -893,7 +893,9 @@ document.querySelector('input[name="listingStatus"]:checked')?.value || "",
 
 
     companyName:
-    document.querySelector('[name="companyName"]').value,
+document.querySelector('[name="newCompanyName"]')?.value ||
+document.querySelector('[name="companyName"]')?.value ||
+"",
 
     country:
     document.querySelector('[name="country"]').value,
@@ -975,13 +977,6 @@ premiumInterest:
 document.getElementById("premiumInterest").checked
 
 };
-
-    alert(
-"Yritys: " + company.companyName +
-"\nEmail: " + company.email +
-"\nYhteyshenkilö: " + company.contactPerson +
-"\nPuhelin: " + company.phone
-);
 
     console.log(company);
 
