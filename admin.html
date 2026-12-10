@@ -548,7 +548,7 @@ Hylätyt (<span id="rejected-filter-count">0</span>)
 <div class="admin-content">
 
 <h3 id="premium-leads-title" style="display:none;">
-⭐ Premium-liidit
+★ Premium-liidit
 </h3>
 
 <div id="premium-leads-container" style="display:none;"></div>
@@ -703,7 +703,7 @@ ${lead[7] || "-"}
     document.querySelector(
 '[data-filter="premium-leads"]'
 ).innerHTML =
-`⭐ Premium-liidit (${premiumLeadCount})`;
+`★ Premium-liidit (${premiumLeadCount})`;
 
     window.premiumLeadCount =
     premiumLeadCount;
@@ -1062,28 +1062,28 @@ document.getElementById("admin-todos").innerHTML = `
 
 ${waitingPremiumReplyCount > 0 ? `
 <div class="todo-card" data-filter="waiting-premium">
-⭐ Odottaa premium-vastausta (${waitingPremiumReplyCount})
+★ Odottaa premium-vastausta (${waitingPremiumReplyCount})
 </div>
 ` : ""}
 
 <div class="todo-card" data-filter="premium-leads">
-⭐ Premium-liidit (${window.premiumLeadCount || 0})
+★ Premium-liidit (${window.premiumLeadCount || 0})
 </div>
 
 <div class="todo-card" data-filter="premium-interested">
-⭐ Premium kiinnostunut (${window.premiumLeadCount || 0})
+★ Premium kiinnostunut (${window.premiumLeadCount || 0})
 </div>
 
 <div class="todo-card premium-active" data-filter="premium-active">
-⭐ Premium aktiivinen (${premiumActiveCount})
+★ Premium aktiivinen (${premiumActiveCount})
 </div>
 
 <div class="todo-card" data-filter="premium-potential">
-⭐ Premium-potentiaali (${premiumPotentialCount})
+★ Premium-potentiaali (${premiumPotentialCount})
 </div>
 
 <div class="todo-card" data-filter="premium-expiring">
-⭐ Premium päättyy 30 päivän sisällä (${expiringPremiumCount})
+★ Premium päättyy 30 päivän sisällä (${expiringPremiumCount})
 </div>
 
 <div class="todo-card" data-filter="missing-website">
