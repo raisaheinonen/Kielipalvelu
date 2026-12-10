@@ -2257,6 +2257,8 @@ card.querySelector(".premium-save-message");
 
 updatePremiumButtons(company.premiumStatus);
 
+        if(detailsBtn){
+
    detailsBtn.addEventListener("click", function(){
 
     if(detailsSection.style.display === "none"){
@@ -2272,6 +2274,8 @@ updatePremiumButtons(company.premiumStatus);
     }
 
 });
+
+            }
 
 
 saveCompanyBtn.addEventListener("click", function(){
