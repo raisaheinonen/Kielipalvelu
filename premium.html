@@ -391,13 +391,13 @@ id="longitude">
 
 
 <label>Sähköposti *</label>
-<input type="email" name="email" required>
+<input type="email" name="name="newEmail""" required>
 
 <label>Yhteyshenkilön nimi *</label>
-<input type="text" name="contactPerson" required>
+<input type="text" name="newcontactPerson" required>
 
 <label>Puhelinnumero</label>
-<input type="text" name="phone">
+<input type="text" name="newphone">
 
 <label>Palvelu *</label>
 <select id="service" name="service" required>
@@ -925,10 +925,14 @@ document.querySelector('[name="otherCountry"]').value,
     document.querySelector('[name="facebook"]').value,
 
     contactPerson:
-    document.querySelector('[name="contactPerson"]').value,
+document.querySelector('[name="newContactPerson"]')?.value ||
+document.querySelector('[name="contactPerson"]')?.value ||
+"",
 
     phone:
-    document.querySelector('[name="phone"]').value,
+document.querySelector('[name="newPhone"]')?.value ||
+document.querySelector('[name="phone"]')?.value ||
+"",
 
     service:
     document.querySelector('[name="service"]').value,
@@ -937,7 +941,9 @@ document.querySelector('[name="otherCountry"]').value,
 document.querySelector('[name="otherService"]').value,
 
     email:
-    document.querySelector('[name="email"]').value,
+document.querySelector('[name="newEmail"]')?.value ||
+document.querySelector('[name="email"]')?.value ||
+"",
 
     description:
     document.querySelector('[name="description"]').value,
