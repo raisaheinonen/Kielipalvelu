@@ -615,7 +615,11 @@ fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1
     console.log(premiumData[1]);
 
     const premiumLeadCount =
-        premiumData.length - 1;
+    premiumData
+        .slice(1)
+        .filter(lead =>
+            String(lead[49]).toLowerCase() !== "premium-asiakas"
+        ).length;
 
     window.premiumLeadsData = premiumData;
 
