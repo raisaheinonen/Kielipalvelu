@@ -1178,6 +1178,10 @@ premiumContainer.innerHTML = "";
 
 window.premiumLeadsData
 .slice(1)
+.reverse()
+.filter(lead =>
+    String(lead[49]).toLowerCase() !== "premium-asiakas"
+)
 .forEach(lead => {
 
     premiumContainer.innerHTML += `
