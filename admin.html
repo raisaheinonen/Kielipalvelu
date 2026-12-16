@@ -1372,6 +1372,11 @@ statsContainer.innerHTML = `
         <div id="language-pie"></div>
         <div id="language-legend"></div>
     </div>
+
+    <details class="language-details">
+    <summary>Näytä klikkaukset kielittäin</summary>
+    <div id="language-action-details"></div>
+</details>
 `;
 
     const colors = [
@@ -1421,6 +1426,39 @@ document.getElementById("language-pie").style.background =
     pieSegments.length
         ? `conic-gradient(${pieSegments.join(",")})`
         : "#e5e7eb";
+
+    const actionContainer =
+    document.getElementById("language-action-details");
+
+actionContainer.innerHTML = "";
+
+Object.entries(languageActions)
+    .sort((a, b) => {
+        const sum = x =>
+            x.website + x.phone + x.map + x.navigate;
+        return sum(b[1]) - sum(a[1]);
+    })
+    .forEach(([lang, actions]) => {
+
+        const section = document.createElement("div");
+
+        const heading = document.createElement("h4");
+        heading.textContent = languageNames[lang] || lang;
+        section.appendChild(heading);
+
+        [
+            ["Verkkosivut", actions.website],
+            ["Puhelin", actions.phone],
+            ["Kartta", actions.map],
+            ["Reittiohjeet", actions.navigate]
+        ].forEach(([label, count]) => {
+            const p = document.createElement("p");
+            p.textContent = `${label}: ${count}`;
+            section.appendChild(p);
+        });
+
+        actionContainer.appendChild(section);
+    });
 
 })
 .catch(error => {
