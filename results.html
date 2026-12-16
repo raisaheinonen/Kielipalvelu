@@ -1355,6 +1355,23 @@ console.log(matchingServices);
 
 const count = matchingServices.length;
 
+    fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+    method: "POST",
+    body: JSON.stringify({
+        action: "trackVisitor",
+        eventType: "search",
+        siteLanguage: siteLanguage,
+        searchLanguage: language,
+        country: country,
+        service: service,
+        resultsCount: count,
+        companyId: "",
+        companyType: ""
+    })
+}).catch(error => {
+    console.error("Hakuseuranta epäonnistui:", error);
+});
+
 if(count === 0){
 
 const noResultsTitle =
