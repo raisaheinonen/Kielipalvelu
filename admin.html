@@ -1243,6 +1243,37 @@ rows.forEach(row => {
 
     console.log("Kielijakauma:", languageClicks);
 
+    const languageNames = {
+    fi: "Suomi",
+    en: "Englanti",
+    sv: "Ruotsi",
+    es: "Espanja",
+    de: "Saksa",
+    fr: "Ranska",
+    it: "Italia",
+    pt: "Portugali",
+    nl: "Hollanti",
+    no: "Norja",
+    da: "Tanska",
+    et: "Viro",
+    lv: "Latvia",
+    lt: "Liettua",
+    pl: "Puola",
+    tr: "Turkki",
+    unknown: "Tuntematon"
+};
+
+const languageRows = Object.entries(languageClicks)
+    .sort((a, b) => b[1] - a[1])
+    .map(([lang, clicks]) => {
+        const percentage = total > 0
+            ? (clicks / total * 100).toFixed(1)
+            : 0;
+
+        return `${languageNames[lang] || lang}: ${clicks} klikkausta (${percentage} %)`;
+    });
+
+
     statsContainer.innerHTML = `
         <p>Verkkosivuklikkaukset: ${totals.website}</p>
         <p>Puhelinklikkaukset: ${totals.phone}</p>
@@ -1250,6 +1281,15 @@ rows.forEach(row => {
         <p>Reittiohjeklikkaukset: ${totals.navigate}</p>
         <p><strong>Klikkaukset yhteensä: ${total}</strong></p>
     `;
+
+    statsContainer.innerHTML +=
+    "<h4>Klikkaukset kieliversioittain</h4>";
+
+languageRows.forEach(row => {
+    const p = document.createElement("p");
+    p.textContent = row;
+    statsContainer.appendChild(p);
+});
 
 })
 .catch(error => {
