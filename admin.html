@@ -1282,6 +1282,8 @@ this.classList.add("active");
 
     const languageClicks = {};
 
+    const languageActions = {};
+
 rows.forEach(row => {
 
     const companyId = String(row[1] || "");
@@ -1296,9 +1298,25 @@ rows.forEach(row => {
     languageClicks[language] =
         (languageClicks[language] || 0) + clicks;
 
+    if (!languageActions[language]) {
+    languageActions[language] = {
+        website: 0,
+        phone: 0,
+        map: 0,
+        navigate: 0
+    };
+}
+
+languageActions[language].website += Number(row[2]) || 0;
+languageActions[language].phone += Number(row[3]) || 0;
+languageActions[language].map += Number(row[4]) || 0;
+languageActions[language].navigate += Number(row[5]) || 0;
+
 });
 
     console.log("Kielijakauma:", languageClicks);
+
+    console.log("Klikkaukset kielittäin:", languageActions);
 
     const languageNames = {
     fi: "Suomi",
