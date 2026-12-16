@@ -1223,6 +1223,26 @@ this.classList.add("active");
         totals.map +
         totals.navigate;
 
+    const languageClicks = {};
+
+rows.forEach(row => {
+
+    const companyId = String(row[1] || "");
+    const clicks = Number(row[6]) || 0;
+
+    const match = companyId.match(/-([a-z]{2})$/i);
+
+    const language = match
+        ? match[1].toLowerCase()
+        : "unknown";
+
+    languageClicks[language] =
+        (languageClicks[language] || 0) + clicks;
+
+});
+
+    console.log("Kielijakauma:", languageClicks);
+
     statsContainer.innerHTML = `
         <p>Verkkosivuklikkaukset: ${totals.website}</p>
         <p>Puhelinklikkaukset: ${totals.phone}</p>
