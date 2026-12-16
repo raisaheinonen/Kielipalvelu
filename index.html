@@ -1085,6 +1085,23 @@ const savedLanguage = localStorage.getItem("siteLanguage") || "en";
 
 document.getElementById("site-language").value = savedLanguage;
 document.getElementById("site-language").dispatchEvent(new Event("change"));
+
+    fetch(("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+    method: "POST",
+    body: JSON.stringify({
+        action: "trackVisitor",
+        eventType: "pageview",
+        siteLanguage: savedLanguage,
+        searchLanguage: "",
+        country: "",
+        service: "",
+        resultsCount: "",
+        companyId: "",
+        companyType: ""
+    })
+}).catch(error => {
+    console.error("Kävijäseuranta epäonnistui:", error);
+});
     
 </script>
 
