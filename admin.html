@@ -1198,7 +1198,39 @@ this.classList.add("active");
 })
 .then(response => response.json())
 .then(data => {
-    console.log("Statistics:", data);
+
+    const statsContainer =
+        document.getElementById("premium-click-stats");
+
+    const rows = data.slice(1);
+
+    const totals = rows.reduce((sum, row) => {
+        sum.website += Number(row[2]) || 0;
+        sum.phone += Number(row[3]) || 0;
+        sum.map += Number(row[4]) || 0;
+        sum.navigate += Number(row[5]) || 0;
+        return sum;
+    }, {
+        website: 0,
+        phone: 0,
+        map: 0,
+        navigate: 0
+    });
+
+    const total =
+        totals.website +
+        totals.phone +
+        totals.map +
+        totals.navigate;
+
+    statsContainer.innerHTML = `
+        <p>Verkkosivuklikkaukset: ${totals.website}</p>
+        <p>Puhelinklikkaukset: ${totals.phone}</p>
+        <p>Karttaklikkaukset: ${totals.map}</p>
+        <p>Reittiohjeklikkaukset: ${totals.navigate}</p>
+        <p><strong>Klikkaukset yhteensä: ${total}</strong></p>
+    `;
+
 })
 .catch(error => {
     console.error("Tilastojen haku epäonnistui:", error);
