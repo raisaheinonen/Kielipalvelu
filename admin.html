@@ -1190,6 +1190,20 @@ this.classList.add("active");
     document.getElementById("premium-leads-container").style.display = "none";
     document.getElementById("pending-companies").style.display = "none";
 
+            fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+    method: "POST",
+    body: JSON.stringify({
+        action: "getStatistics"
+    })
+})
+.then(response => response.json())
+.then(data => {
+    console.log("Statistics:", data);
+})
+.catch(error => {
+    console.error("Tilastojen haku epäonnistui:", error);
+});
+
     return;
 }
 
