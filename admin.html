@@ -469,6 +469,54 @@ select:focus{
     color:#4f5d78;
 }
 
+    .analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.analytics-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.analytics-stat-card strong {
+    font-size: 28px;
+    color: #45638b;
+}
+
+.analytics-stat-card span {
+    font-size: 13px;
+    color: #475569;
+}
+
+.analytics-chart-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#language-pie {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 20px auto;
+}
+
+#language-legend p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+
 
 </style>
 </head>
@@ -1274,22 +1322,78 @@ const languageRows = Object.entries(languageClicks)
     });
 
 
-    statsContainer.innerHTML = `
-        <p>Verkkosivuklikkaukset: ${totals.website}</p>
-        <p>Puhelinklikkaukset: ${totals.phone}</p>
-        <p>Karttaklikkaukset: ${totals.map}</p>
-        <p>Reittiohjeklikkaukset: ${totals.navigate}</p>
-        <p><strong>Klikkaukset yhteensä: ${total}</strong></p>
-    `;
+   const cards = [
+    ["Klikkaukset yhteensä", total],
+    ["Verkkosivut", totals.website],
+    ["Puhelin", totals.phone],
+    ["Kartta", totals.map],
+    ["Reittiohjeet", totals.navigate]
+];
 
-    statsContainer.innerHTML +=
-    "<h4>Klikkaukset kieliversioittain</h4>";
+statsContainer.innerHTML = `
+    <div class="analytics-cards">
+        ${cards.map(([title, value]) => `
+            <div class="analytics-stat-card">
+                <strong>${value}</strong>
+                <span>${title}</span>
+            </div>
+        `).join("")}
+    </div>
 
-languageRows.forEach(row => {
-    const p = document.createElement("p");
-    p.textContent = row;
-    statsContainer.appendChild(p);
-});
+    <div class="analytics-chart-card">
+        <h4>Klikkaukset kieliversioittain</h4>
+        <div id="language-pie"></div>
+        <div id="language-legend"></div>
+    </div>
+`;
+
+    const colors = [
+    "#4777b8",
+    "#e1bd65",
+    "#55a89c",
+    "#9b83c9",
+    "#e58d75",
+    "#79a6d2"
+];
+
+let currentPercentage = 0;
+const pieSegments = [];
+
+const legendContainer =
+    document.getElementById("language-legend");
+
+legendContainer.innerHTML = "";
+
+Object.entries(languageClicks)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([lang, clicks], index) => {
+
+        const percentage =
+            total > 0 ? clicks / total * 100 : 0;
+
+        const color = colors[index % colors.length];
+
+        pieSegments.push(
+            `${color} ${currentPercentage}% ${currentPercentage + percentage}%`
+        );
+
+        currentPercentage += percentage;
+
+        const item = document.createElement("p");
+
+        item.textContent =
+            `${languageNames[lang] || lang}: ${clicks} (${percentage.toFixed(1)} %)`;
+
+        item.style.borderLeft = `12px solid ${color}`;
+        item.style.paddingLeft = "10px";
+
+        legendContainer.appendChild(item);
+    });
+
+document.getElementById("language-pie").style.background =
+    pieSegments.length
+        ? `conic-gradient(${pieSegments.join(",")})`
+        : "#e5e7eb";
 
 })
 .catch(error => {
