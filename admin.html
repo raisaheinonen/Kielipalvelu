@@ -1714,6 +1714,8 @@ p.textContent =
 
     const countryCounts = {};
 
+    console.log("VisitorAnalytics maatiedot:", filteredRows.map(row => [row[1], row[4]]));
+
 filteredRows.forEach(row => {
     if (row[1] !== "search") return;
 
