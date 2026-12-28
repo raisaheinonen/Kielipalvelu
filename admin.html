@@ -1549,9 +1549,17 @@ function updateVisitorStats() {
         row => row[1] === "search"
     ).length;
 
-    summary.textContent =
-        "Sivun avaamiset: " + pageviews +
-        " | Haut yhteensä: " + searches;
+    summary.innerHTML = `
+    <div class="analytics-stat-card">
+        <strong>${pageviews}</strong>
+        <span>Sivun avaamiset</span>
+    </div>
+
+    <div class="analytics-stat-card">
+        <strong>${searches}</strong>
+        <span>Haut yhteensä</span>
+    </div>
+`;
 }
 
 select.addEventListener("change", updateVisitorStats);
