@@ -1572,6 +1572,20 @@ searchLanguageChart.appendChild(searchLanguageContent);
 
 container.appendChild(searchLanguageChart);
 
+    const siteLanguageChart = document.createElement("div");
+siteLanguageChart.className = "analytics-chart-card";
+
+const siteLanguageTitle = document.createElement("h4");
+siteLanguageTitle.textContent = "Sivuston käyttöliittymäkielet";
+
+const siteLanguageContent = document.createElement("div");
+siteLanguageContent.id = "site-language-chart";
+
+siteLanguageChart.appendChild(siteLanguageTitle);
+siteLanguageChart.appendChild(siteLanguageContent);
+
+container.appendChild(siteLanguageChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
