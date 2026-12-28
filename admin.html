@@ -1586,6 +1586,20 @@ siteLanguageChart.appendChild(siteLanguageContent);
 
 container.appendChild(siteLanguageChart);
 
+    const countryChart = document.createElement("div");
+countryChart.className = "analytics-chart-card";
+
+const countryTitle = document.createElement("h4");
+countryTitle.textContent = "Haetuimmat maat";
+
+const countryContent = document.createElement("div");
+countryContent.id = "country-chart";
+
+countryChart.appendChild(countryTitle);
+countryChart.appendChild(countryContent);
+
+container.appendChild(countryChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
