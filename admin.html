@@ -1722,8 +1722,36 @@ entries.forEach(([key, values]) => {
     bars.style.gap = "4px";
     bars.style.height = "150px";
 
-    bars.appendChild(pageviewBar);
-    bars.appendChild(searchBar);
+    const pageviewColumn = document.createElement("div");
+pageviewColumn.style.display = "flex";
+pageviewColumn.style.flexDirection = "column";
+pageviewColumn.style.alignItems = "center";
+pageviewColumn.style.justifyContent = "flex-end";
+
+const pageviewCount = document.createElement("span");
+pageviewCount.textContent = values.pageviews;
+pageviewCount.style.fontSize = "12px";
+pageviewCount.style.fontWeight = "bold";
+
+pageviewColumn.appendChild(pageviewCount);
+pageviewColumn.appendChild(pageviewBar);
+
+const searchColumn = document.createElement("div");
+searchColumn.style.display = "flex";
+searchColumn.style.flexDirection = "column";
+searchColumn.style.alignItems = "center";
+searchColumn.style.justifyContent = "flex-end";
+
+const searchCount = document.createElement("span");
+searchCount.textContent = values.searches;
+searchCount.style.fontSize = "12px";
+searchCount.style.fontWeight = "bold";
+
+searchColumn.appendChild(searchCount);
+searchColumn.appendChild(searchBar);
+
+bars.appendChild(pageviewColumn);
+bars.appendChild(searchColumn);
 
     const label = document.createElement("div");
     label.textContent = key;
