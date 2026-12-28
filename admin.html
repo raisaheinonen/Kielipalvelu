@@ -1673,7 +1673,28 @@ Object.entries(siteLanguages)
     .sort((a, b) => b[1] - a[1])
     .forEach(([lang, count]) => {
         const p = document.createElement("p");
-        p.textContent = `${lang}: ${count} sivun avaamista`;
+       const siteLanguageNames = {
+    fi: "Suomi",
+    en: "Englanti",
+    sv: "Ruotsi",
+    es: "Espanja",
+    de: "Saksa",
+    fr: "Ranska",
+    it: "Italia",
+    nl: "Hollanti",
+    da: "Tanska",
+    no: "Norja",
+    et: "Viro",
+    lv: "Latvia",
+    lt: "Liettua",
+    pl: "Puola",
+    tr: "Turkki",
+    pt: "Portugali",
+    is: "Islanti"
+};
+
+p.textContent =
+    `${siteLanguageNames[lang] || lang}: ${count} sivun avaamista`;
         siteLanguageContainer.appendChild(p);
     });
 
