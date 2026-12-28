@@ -1732,6 +1732,8 @@ const countryContainer =
 
 countryContainer.innerHTML = "";
 
+    console.log("Maiden laskennan tulos:", countryCounts);
+
 Object.entries(countryCounts)
     .sort((a, b) => b[1] - a[1])
     .forEach(([country, count]) => {
