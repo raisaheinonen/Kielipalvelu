@@ -1600,6 +1600,20 @@ countryChart.appendChild(countryContent);
 
 container.appendChild(countryChart);
 
+    const serviceChart = document.createElement("div");
+serviceChart.className = "analytics-chart-card";
+
+const serviceTitle = document.createElement("h4");
+serviceTitle.textContent = "Haetuimmat palvelut";
+
+const serviceContent = document.createElement("div");
+serviceContent.id = "service-chart";
+
+serviceChart.appendChild(serviceTitle);
+serviceChart.appendChild(serviceContent);
+
+container.appendChild(serviceChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
