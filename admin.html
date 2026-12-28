@@ -1473,6 +1473,32 @@ statsContainer.innerHTML = `
 </div>
 `;
 
+    fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
+    method: "POST",
+    body: JSON.stringify({
+        action: "getVisitorAnalytics"
+    })
+})
+.then(response => response.json())
+.then(data => {
+    const rows = data.slice(1);
+
+    const pageviews = rows.filter(
+        row => row[1] === "pageview"
+    ).length;
+
+    const searches = rows.filter(
+        row => row[1] === "search"
+    ).length;
+
+    document.getElementById("visitor-analytics").textContent =
+        "Sivun avaamiset: " + pageviews +
+        " | Haut yhteensä: " + searches;
+})
+.catch(error => {
+    console.error("Kävijätilastojen haku epäonnistui:", error);
+});
+
     const colors = [
     "#4777b8",
     "#e1bd65",
