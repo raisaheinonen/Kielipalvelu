@@ -1493,6 +1493,15 @@ statsContainer.innerHTML = `
 
 container.innerHTML = "";
 
+    const siteUsageSection = document.createElement("details");
+siteUsageSection.open = true;
+
+const siteUsageSummary = document.createElement("summary");
+siteUsageSummary.textContent = "🌍 Sivuston käyttö";
+
+siteUsageSection.appendChild(siteUsageSummary);
+container.appendChild(siteUsageSection);
+
 const select = document.createElement("select");
 
 [
