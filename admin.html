@@ -1611,6 +1611,32 @@ function updateVisitorStats() {
         row => row[1] === "search"
     ).length;
 
+    const searchLanguages = {};
+
+filteredRows.forEach(row => {
+    if (row[1] !== "search") return;
+
+    const language = String(row[3] || "").trim();
+
+    if (!language) return;
+
+    searchLanguages[language] =
+        (searchLanguages[language] || 0) + 1;
+});
+
+const languageContainer =
+    document.getElementById("search-language-chart");
+
+languageContainer.innerHTML = "";
+
+Object.entries(searchLanguages)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([language, count]) => {
+        const p = document.createElement("p");
+        p.textContent = `${language}: ${count} hakua`;
+        languageContainer.appendChild(p);
+    });
+
     summary.innerHTML = `
     <div class="analytics-stat-card">
         <strong>${pageviews}</strong>
