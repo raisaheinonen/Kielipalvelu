@@ -1712,6 +1712,32 @@ p.textContent =
         siteLanguageContainer.appendChild(p);
     });
 
+    const countryCounts = {};
+
+filteredRows.forEach(row => {
+    if (row[1] !== "search") return;
+
+    const country = String(row[4] || "").trim();
+
+    if (!country) return;
+
+    countryCounts[country] =
+        (countryCounts[country] || 0) + 1;
+});
+
+const countryContainer =
+    document.getElementById("country-chart");
+
+countryContainer.innerHTML = "";
+
+Object.entries(countryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([country, count]) => {
+        const p = document.createElement("p");
+        p.textContent = `${country}: ${count} hakua`;
+        countryContainer.appendChild(p);
+    });
+
     summary.innerHTML = `
     <div class="analytics-stat-card">
         <strong>${pageviews}</strong>
