@@ -1752,6 +1752,32 @@ Object.entries(countryCounts)
         countryContainer.appendChild(p);
     });
 
+    const serviceCounts = {};
+
+filteredRows.forEach(row => {
+    if (row[1] !== "search") return;
+
+    const service = String(row[5] || "").trim();
+
+    if (!service) return;
+
+    serviceCounts[service] =
+        (serviceCounts[service] || 0) + 1;
+});
+
+const serviceContainer =
+    document.getElementById("service-chart");
+
+serviceContainer.innerHTML = "";
+
+Object.entries(serviceCounts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([service, count]) => {
+        const p = document.createElement("p");
+        p.textContent = `${service}: ${count} hakua`;
+        serviceContainer.appendChild(p);
+    });
+
     summary.innerHTML = `
     <div class="analytics-stat-card">
         <strong>${pageviews}</strong>
