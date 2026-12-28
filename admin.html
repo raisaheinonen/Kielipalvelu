@@ -1688,6 +1688,10 @@ const maxValue = Math.max(
 
 trendBars.innerHTML = "";
 
+        trendBars.style.display = "flex";
+trendBars.style.alignItems = "flex-end";
+trendBars.style.flexWrap = "nowrap";
+
 entries.forEach(([key, values]) => {
     const column = document.createElement("div");
 
