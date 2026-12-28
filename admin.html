@@ -1651,6 +1651,32 @@ Object.entries(searchLanguages)
         languageContainer.appendChild(p);
     });
 
+    const siteLanguages = {};
+
+filteredRows.forEach(row => {
+    if (row[1] !== "pageview") return;
+
+    const lang = String(row[2] || "").trim();
+
+    if (!lang) return;
+
+    siteLanguages[lang] =
+        (siteLanguages[lang] || 0) + 1;
+});
+
+const siteLanguageContainer =
+    document.getElementById("site-language-chart");
+
+siteLanguageContainer.innerHTML = "";
+
+Object.entries(siteLanguages)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([lang, count]) => {
+        const p = document.createElement("p");
+        p.textContent = `${lang}: ${count} sivun avaamista`;
+        siteLanguageContainer.appendChild(p);
+    });
+
     summary.innerHTML = `
     <div class="analytics-stat-card">
         <strong>${pageviews}</strong>
