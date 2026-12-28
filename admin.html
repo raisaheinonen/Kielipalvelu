@@ -1535,6 +1535,24 @@ const trendSelect = document.createElement("select");
 trendChart.appendChild(trendTitle);
 trendChart.appendChild(trendSelect);
 
+    const trendLegend = document.createElement("div");
+trendLegend.style.margin = "15px 0";
+trendLegend.style.display = "flex";
+trendLegend.style.gap = "25px";
+
+trendLegend.innerHTML = `
+    <span>
+        <span style="color:#4777b8;">■</span>
+        Sivun avaamiset
+    </span>
+    <span>
+        <span style="color:#e1bd65;">■</span>
+        Haut
+    </span>
+`;
+
+trendChart.appendChild(trendLegend);
+
     const trendBars = document.createElement("div");
 trendBars.id = "visitor-trend-bars";
 
