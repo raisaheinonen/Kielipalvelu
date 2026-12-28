@@ -1483,17 +1483,79 @@ statsContainer.innerHTML = `
 .then(data => {
     const rows = data.slice(1);
 
-    const pageviews = rows.filter(
+    const container = document.getElementById("visitor-analytics");
+
+container.innerHTML = "";
+
+const select = document.createElement("select");
+
+[
+    ["all", "Kaikki ajalta"],
+    ["today", "Tänään"],
+    ["7", "Viimeiset 7 päivää"],
+    ["30", "Viimeiset 30 päivää"],
+    ["month", "Tämä kuukausi"],
+    ["year", "Tämä vuosi"]
+].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    select.appendChild(option);
+});
+
+const summary = document.createElement("div");
+
+container.appendChild(select);
+container.appendChild(summary);
+
+function updateVisitorStats() {
+    const now = new Date();
+
+    const filteredRows = rows.filter(row => {
+        const date = new Date(row[0]);
+
+        if (isNaN(date.getTime())) return false;
+
+        if (select.value === "all") return true;
+
+        if (select.value === "today") {
+            return date.toDateString() === now.toDateString();
+        }
+
+        if (select.value === "month") {
+            return date.getMonth() === now.getMonth() &&
+                   date.getFullYear() === now.getFullYear();
+        }
+
+        if (select.value === "year") {
+            return date.getFullYear() === now.getFullYear();
+        }
+
+        const days = Number(select.value);
+        const start = new Date(now);
+        start.setDate(start.getDate() - days + 1);
+        start.setHours(0, 0, 0, 0);
+
+        return date >= start && date <= now;
+    });
+
+    const pageviews = filteredRows.filter(
         row => row[1] === "pageview"
     ).length;
 
-    const searches = rows.filter(
+    const searches = filteredRows.filter(
         row => row[1] === "search"
     ).length;
 
-    document.getElementById("visitor-analytics").textContent =
+    summary.textContent =
         "Sivun avaamiset: " + pageviews +
         " | Haut yhteensä: " + searches;
+}
+
+select.addEventListener("change", updateVisitorStats);
+
+updateVisitorStats();
+    
 })
 .catch(error => {
     console.error("Kävijätilastojen haku epäonnistui:", error);
