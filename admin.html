@@ -1792,6 +1792,33 @@ Object.entries(serviceCounts)
         serviceContainer.appendChild(p);
     });
 
+    const noResultSearches = filteredRows.filter(row =>
+    row[1] === "search" &&
+    row[6] !== "" &&
+    row[6] !== null &&
+    Number(row[6]) === 0
+);
+
+const noResultsContainer =
+    document.getElementById("no-results-chart");
+
+noResultsContainer.innerHTML = "";
+
+const noResultsCount = document.createElement("p");
+noResultsCount.textContent =
+    "Tuloksettomia hakuja yhteensä: " + noResultSearches.length;
+
+noResultsContainer.appendChild(noResultsCount);
+
+noResultSearches.forEach(row => {
+    const p = document.createElement("p");
+
+    p.textContent =
+        `${row[4]} – ${row[5]} – ${row[3]}`;
+
+    noResultsContainer.appendChild(p);
+});
+
     summary.innerHTML = `
     <div class="analytics-stat-card">
         <strong>${pageviews}</strong>
