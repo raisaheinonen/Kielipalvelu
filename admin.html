@@ -1473,12 +1473,15 @@ statsContainer.innerHTML = `
     <div id="language-action-details"></div>
 </details>
 
-<div class="analytics-chart-card" style="display:block;">
-    <h3>Koko sivuston kävijät ja haut</h3>
-    <div id="visitor-analytics">
-        Kävijätilastoja ladataan...
+`;
+
+    document.getElementById("visitor-analytics-section").innerHTML = `
+    <div class="analytics-chart-card" style="display:block;">
+        <h3>Koko sivuston kävijät ja haut</h3>
+        <div id="visitor-analytics">
+            Kävijätilastoja ladataan...
+        </div>
     </div>
-</div>
 `;
 
     fetch("https://script.google.com/macros/s/AKfycbwL9rUFjX_pQe5PAk3LrWjE8QyOSG68Z1cuCmv0zLk7d6zyWB7LwIt287BLzT_AvLwEMQ/exec", {
