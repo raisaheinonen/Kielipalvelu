@@ -1656,6 +1656,63 @@ filteredRows.forEach(row => {
 });
 
 console.log("Kaavion ryhmitellyt tiedot:", grouped);
+
+        const entries = Object.entries(grouped)
+    .sort((a, b) => a[0].localeCompare(b[0]));
+
+const maxValue = Math.max(
+    1,
+    ...entries.flatMap(([key, values]) => [
+        values.pageviews,
+        values.searches
+    ])
+);
+
+trendBars.innerHTML = "";
+
+entries.forEach(([key, values]) => {
+    const column = document.createElement("div");
+
+    column.style.display = "inline-block";
+    column.style.margin = "10px";
+    column.style.textAlign = "center";
+    column.style.verticalAlign = "bottom";
+
+    const pageviewBar = document.createElement("div");
+    pageviewBar.style.width = "22px";
+    pageviewBar.style.height =
+        (values.pageviews / maxValue * 150) + "px";
+    pageviewBar.style.background = "#4777b8";
+    pageviewBar.title =
+        "Sivun avaamiset: " + values.pageviews;
+
+    const searchBar = document.createElement("div");
+    searchBar.style.width = "22px";
+    searchBar.style.height =
+        (values.searches / maxValue * 150) + "px";
+    searchBar.style.background = "#e1bd65";
+    searchBar.title =
+        "Haut: " + values.searches;
+
+    const bars = document.createElement("div");
+    bars.style.display = "flex";
+    bars.style.alignItems = "flex-end";
+    bars.style.gap = "4px";
+    bars.style.height = "150px";
+
+    bars.appendChild(pageviewBar);
+    bars.appendChild(searchBar);
+
+    const label = document.createElement("div");
+    label.textContent = key;
+    label.style.fontSize = "12px";
+    label.style.marginTop = "6px";
+
+    column.appendChild(bars);
+    column.appendChild(label);
+
+    trendBars.appendChild(column);
+});
 }
 
 select.addEventListener("change", updateVisitorStats);
