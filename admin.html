@@ -1535,6 +1535,11 @@ const trendSelect = document.createElement("select");
 trendChart.appendChild(trendTitle);
 trendChart.appendChild(trendSelect);
 
+    const trendBars = document.createElement("div");
+trendBars.id = "visitor-trend-bars";
+
+trendChart.appendChild(trendBars);
+
 function updateVisitorStats() {
     const now = new Date();
 
