@@ -1714,8 +1714,6 @@ p.textContent =
 
     const countryCounts = {};
 
-    console.log("VisitorAnalytics maatiedot:", filteredRows.map(row => [row[1], row[4]]));
-
 filteredRows.forEach(row => {
     if (row[1] !== "search") return;
 
@@ -1731,8 +1729,6 @@ const countryContainer =
     document.getElementById("country-chart");
 
 countryContainer.innerHTML = "";
-
-    console.log("Maiden laskennan tulos:", countryCounts);
 
 Object.entries(countryCounts)
     .sort((a, b) => b[1] - a[1])
