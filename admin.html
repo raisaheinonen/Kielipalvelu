@@ -1592,6 +1592,40 @@ function updateVisitorStats() {
 `;
 }
 
+    function updateTrendChart() {
+    const now = new Date();
+
+    const filteredRows = rows.filter(row => {
+        const date = new Date(row[0]);
+
+        if (isNaN(date.getTime())) return false;
+
+        if (select.value === "all") return true;
+
+        if (select.value === "today") {
+            return date.toDateString() === now.toDateString();
+        }
+
+        if (select.value === "month") {
+            return date.getMonth() === now.getMonth() &&
+                   date.getFullYear() === now.getFullYear();
+        }
+
+        if (select.value === "year") {
+            return date.getFullYear() === now.getFullYear();
+        }
+
+        const days = Number(select.value);
+        const start = new Date(now);
+        start.setDate(start.getDate() - days + 1);
+        start.setHours(0, 0, 0, 0);
+
+        return date >= start && date <= now;
+    });
+
+    console.log("Kaavion tapahtumat:", filteredRows);
+}
+
 select.addEventListener("change", updateVisitorStats);
 
 updateVisitorStats();
