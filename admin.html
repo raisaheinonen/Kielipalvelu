@@ -1558,6 +1558,20 @@ trendBars.id = "visitor-trend-bars";
 
 trendChart.appendChild(trendBars);
 
+    const searchLanguageChart = document.createElement("div");
+searchLanguageChart.className = "analytics-chart-card";
+
+const searchLanguageTitle = document.createElement("h4");
+searchLanguageTitle.textContent = "Haetuimmat asiointikielet";
+
+const searchLanguageContent = document.createElement("div");
+searchLanguageContent.id = "search-language-chart";
+
+searchLanguageChart.appendChild(searchLanguageTitle);
+searchLanguageChart.appendChild(searchLanguageContent);
+
+container.appendChild(searchLanguageChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
