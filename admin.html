@@ -1516,6 +1516,25 @@ trendChart.className = "analytics-chart-card";
 
 container.appendChild(trendChart);
 
+    const trendTitle = document.createElement("h4");
+trendTitle.textContent = "Sivuston käytön kehitys";
+
+const trendSelect = document.createElement("select");
+
+[
+    ["day", "Päivittäin"],
+    ["month", "Kuukausittain"],
+    ["year", "Vuosittain"]
+].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    trendSelect.appendChild(option);
+});
+
+trendChart.appendChild(trendTitle);
+trendChart.appendChild(trendSelect);
+
 function updateVisitorStats() {
     const now = new Date();
 
