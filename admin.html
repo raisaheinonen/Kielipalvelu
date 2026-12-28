@@ -1510,6 +1510,12 @@ const summary = document.createElement("div");
 container.appendChild(select);
 container.appendChild(summary);
 
+    const trendChart = document.createElement("div");
+trendChart.id = "visitor-trend-chart";
+trendChart.className = "analytics-chart-card";
+
+container.appendChild(trendChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
