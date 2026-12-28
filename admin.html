@@ -1623,7 +1623,39 @@ function updateVisitorStats() {
         return date >= start && date <= now;
     });
 
-    console.log("Kaavion tapahtumat:", filteredRows);
+    const grouped = {};
+
+filteredRows.forEach(row => {
+    const date = new Date(row[0]);
+
+    let key;
+
+    if (trendSelect.value === "day") {
+        key = date.toLocaleDateString("fi-FI");
+    } else if (trendSelect.value === "month") {
+        key = date.getFullYear() + "-" +
+            String(date.getMonth() + 1).padStart(2, "0");
+    } else {
+        key = String(date.getFullYear());
+    }
+
+    if (!grouped[key]) {
+        grouped[key] = {
+            pageviews: 0,
+            searches: 0
+        };
+    }
+
+    if (row[1] === "pageview") {
+        grouped[key].pageviews++;
+    }
+
+    if (row[1] === "search") {
+        grouped[key].searches++;
+    }
+});
+
+console.log("Kaavion ryhmitellyt tiedot:", grouped);
 }
 
 select.addEventListener("change", updateVisitorStats);
