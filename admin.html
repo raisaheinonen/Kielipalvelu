@@ -1614,6 +1614,20 @@ serviceChart.appendChild(serviceContent);
 
 container.appendChild(serviceChart);
 
+    const noResultsChart = document.createElement("div");
+noResultsChart.className = "analytics-chart-card";
+
+const noResultsTitle = document.createElement("h4");
+noResultsTitle.textContent = "Haut ilman tuloksia";
+
+const noResultsContent = document.createElement("div");
+noResultsContent.id = "no-results-chart";
+
+noResultsChart.appendChild(noResultsTitle);
+noResultsChart.appendChild(noResultsContent);
+
+container.appendChild(noResultsChart);
+
 function updateVisitorStats() {
     const now = new Date();
 
