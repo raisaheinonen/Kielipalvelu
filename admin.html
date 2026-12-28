@@ -1628,7 +1628,11 @@ function updateVisitorStats() {
 
 select.addEventListener("change", updateVisitorStats);
 
+    select.addEventListener("change", updateTrendChart);
+
 updateVisitorStats();
+
+    updateTrendChart();
     
 })
 .catch(error => {
