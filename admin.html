@@ -1334,6 +1334,8 @@ this.classList.add("active");
         const filter =
         this.dataset.filter;
 
+        localStorage.setItem("adminActiveFilter", filter);
+
         if(filter === "analytics"){
 
     document.getElementById("analytics-title").style.display = "block";
