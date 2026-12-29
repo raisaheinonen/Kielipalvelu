@@ -1773,7 +1773,8 @@ siteLanguageContainer.innerHTML = "";
 Object.entries(siteLanguages)
     .sort((a, b) => b[1] - a[1])
     .forEach(([lang, count]) => {
-        const p = document.createElement("p");
+        const p = document.createElement("div");
+p.style.marginBottom = "14px";
        const siteLanguageNames = {
     fi: "Suomi",
     en: "Englanti",
