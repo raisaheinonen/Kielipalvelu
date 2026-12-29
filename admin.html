@@ -1590,6 +1590,14 @@ searchLanguageContent.id = "search-language-chart";
 searchLanguageChart.appendChild(searchLanguageTitle);
 searchLanguageChart.appendChild(searchLanguageContent);
 
+    const searchAnalyticsSection = document.createElement("details");
+
+const searchAnalyticsSummary = document.createElement("summary");
+searchAnalyticsSummary.textContent = "🔎 Mitä ihmiset etsivät?";
+
+searchAnalyticsSection.appendChild(searchAnalyticsSummary);
+container.appendChild(searchAnalyticsSection);
+
 container.appendChild(searchLanguageChart);
 
     const siteLanguageChart = document.createElement("div");
