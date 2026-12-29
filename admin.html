@@ -4017,5 +4017,21 @@ function resetPremiumSaveButton(textarea){
 
 </script>
 
+    <script>
+window.addEventListener("load", function() {
+    const savedFilter = localStorage.getItem("adminActiveFilter");
+
+    if (!savedFilter) return;
+
+    const savedCard = Array.from(
+        document.querySelectorAll(".todo-card")
+    ).find(card => card.dataset.filter === savedFilter);
+
+    if (savedCard) {
+        savedCard.click();
+    }
+});
+</script>
+
 </body>
 </html>
