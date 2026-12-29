@@ -1797,6 +1797,28 @@ p.style.marginBottom = "14px";
 
 p.textContent =
     `${siteLanguageNames[lang] || lang}: ${count} sivun avaamista`;
+
+        const maxCount = Math.max(
+    1,
+    ...Object.values(siteLanguages)
+);
+
+const barBackground = document.createElement("div");
+barBackground.style.background = "#e5e7eb";
+barBackground.style.borderRadius = "6px";
+barBackground.style.height = "12px";
+barBackground.style.marginTop = "6px";
+barBackground.style.width = "100%";
+
+const bar = document.createElement("div");
+bar.style.background = "#4777b8";
+bar.style.borderRadius = "6px";
+bar.style.height = "12px";
+bar.style.width = (count / maxCount * 100) + "%";
+
+barBackground.appendChild(bar);
+p.appendChild(barBackground);
+        
         siteLanguageContainer.appendChild(p);
     });
 
