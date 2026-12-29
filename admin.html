@@ -1538,6 +1538,15 @@ const summary = document.createElement("div");
     summary.className = "analytics-cards";
 
 siteUsageSection.appendChild(select);
+
+    const periodInfo = document.createElement("p");
+periodInfo.textContent =
+    "Valittu ajanjakso koskee sekä sivuston käyttöä että hakujen analyysiä.";
+periodInfo.style.fontSize = "13px";
+periodInfo.style.color = "#52627a";
+periodInfo.style.margin = "8px 0 16px";
+
+siteUsageSection.appendChild(periodInfo);
 siteUsageSection.appendChild(summary);
 
     const trendChart = document.createElement("div");
