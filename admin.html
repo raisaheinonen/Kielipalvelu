@@ -1598,7 +1598,7 @@ searchAnalyticsSummary.textContent = "🔎 Mitä ihmiset etsivät?";
 searchAnalyticsSection.appendChild(searchAnalyticsSummary);
 container.appendChild(searchAnalyticsSection);
 
-container.appendChild(searchLanguageChart);
+searchAnalyticsSection.appendChild(searchLanguageChart);
 
     const siteLanguageChart = document.createElement("div");
 siteLanguageChart.className = "analytics-chart-card";
@@ -1626,7 +1626,7 @@ countryContent.id = "country-chart";
 countryChart.appendChild(countryTitle);
 countryChart.appendChild(countryContent);
 
-container.appendChild(countryChart);
+searchAnalyticsSection.appendChild(countryChart);
 
     const serviceChart = document.createElement("div");
 serviceChart.className = "analytics-chart-card";
@@ -1640,7 +1640,7 @@ serviceContent.id = "service-chart";
 serviceChart.appendChild(serviceTitle);
 serviceChart.appendChild(serviceContent);
 
-container.appendChild(serviceChart);
+searchAnalyticsSection.appendChild(serviceChart);
 
     const noResultsChart = document.createElement("div");
 noResultsChart.className = "analytics-chart-card";
@@ -1654,7 +1654,7 @@ noResultsContent.id = "no-results-chart";
 noResultsChart.appendChild(noResultsTitle);
 noResultsChart.appendChild(noResultsContent);
 
-container.appendChild(noResultsChart);
+searchAnalyticsSection.appendChild(noResultsChart);
 
 function updateVisitorStats() {
     const now = new Date();
