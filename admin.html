@@ -1747,8 +1747,31 @@ languageContainer.innerHTML = "";
 Object.entries(searchLanguages)
     .sort((a, b) => b[1] - a[1])
     .forEach(([language, count]) => {
-        const p = document.createElement("p");
+        const p = document.createElement("div");
+p.style.marginBottom = "14px";
         p.textContent = `${language}: ${count} hakua`;
+
+        const maxCount = Math.max(
+    1,
+    ...Object.values(searchLanguages)
+);
+
+const barBackground = document.createElement("div");
+barBackground.style.background = "#e5e7eb";
+barBackground.style.borderRadius = "6px";
+barBackground.style.height = "12px";
+barBackground.style.marginTop = "6px";
+barBackground.style.width = "100%";
+
+const bar = document.createElement("div");
+bar.style.background = "#55a89c";
+bar.style.borderRadius = "6px";
+bar.style.height = "12px";
+bar.style.width = (count / maxCount * 100) + "%";
+
+barBackground.appendChild(bar);
+p.appendChild(barBackground);
+        
         languageContainer.appendChild(p);
     });
 
