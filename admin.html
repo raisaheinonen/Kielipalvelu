@@ -1960,7 +1960,9 @@ const noResultsContainer =
 
 noResultsContainer.innerHTML = "";
 
-const noResultsCount = document.createElement("p");
+const noResultsCount = document.createElement("div");
+
+    noResultsCount.className = "analytics-no-results-count";
 noResultsCount.textContent =
     "Tuloksettomia hakuja yhteensä: " + noResultSearches.length;
 
