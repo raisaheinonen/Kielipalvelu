@@ -1829,7 +1829,7 @@ Object.entries(siteLanguages)
     .sort((a, b) => b[1] - a[1])
     .forEach(([lang, count]) => {
         const p = document.createElement("div");
-p.style.marginBottom = "14px";
+p.className = "analytics-bar-row";
        const siteLanguageNames = {
     fi: "Suomi",
     en: "Englanti",
@@ -1893,7 +1893,7 @@ Object.entries(countryCounts)
     .sort((a, b) => b[1] - a[1])
     .forEach(([country, count]) => {
         const p = document.createElement("div");
-p.style.marginBottom = "14px";
+p.className = "analytics-bar-row";
         p.textContent = `${country}: ${count} hakua`;
 
         const maxCount = Math.max(
