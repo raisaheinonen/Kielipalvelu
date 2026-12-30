@@ -1925,9 +1925,27 @@ serviceContainer.innerHTML = "";
 Object.entries(serviceCounts)
     .sort((a, b) => b[1] - a[1])
     .forEach(([service, count]) => {
+
         const p = document.createElement("div");
-p.style.marginBottom = "14px";
+        p.className = "analytics-bar-row";
+
         p.textContent = `${service}: ${count} hakua`;
+
+        const maxCount = Math.max(
+            1,
+            ...Object.values(serviceCounts)
+        );
+
+        const barBackground = document.createElement("div");
+        barBackground.className = "analytics-bar-background";
+
+        const bar = document.createElement("div");
+        bar.className = "analytics-bar-fill";
+        bar.style.width = (count / maxCount * 100) + "%";
+
+        barBackground.appendChild(bar);
+        p.appendChild(barBackground);
+
         serviceContainer.appendChild(p);
     });
 
