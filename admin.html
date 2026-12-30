@@ -1892,21 +1892,16 @@ p.style.marginBottom = "14px";
 );
 
 const barBackground = document.createElement("div");
-barBackground.style.background = "#e5e7eb";
-barBackground.style.borderRadius = "6px";
-barBackground.style.height = "12px";
-barBackground.style.marginTop = "6px";
-barBackground.style.width = "100%";
+barBackground.className = "analytics-bar-background";
 
 const bar = document.createElement("div");
-bar.style.background = "#55a89c";
-bar.style.borderRadius = "6px";
-bar.style.height = "12px";
+bar.className = "analytics-bar-fill";
 bar.style.width = (count / maxCount * 100) + "%";
 
 barBackground.appendChild(bar);
 p.appendChild(barBackground);
-        countryContainer.appendChild(p);
+
+countryContainer.appendChild(p);
     });
 
     const serviceCounts = {};
