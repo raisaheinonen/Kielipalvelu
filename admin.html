@@ -1869,6 +1869,27 @@ Object.entries(countryCounts)
         const p = document.createElement("div");
 p.style.marginBottom = "14px";
         p.textContent = `${country}: ${count} hakua`;
+
+        const maxCount = Math.max(
+    1,
+    ...Object.values(countryCounts)
+);
+
+const barBackground = document.createElement("div");
+barBackground.style.background = "#e5e7eb";
+barBackground.style.borderRadius = "6px";
+barBackground.style.height = "12px";
+barBackground.style.marginTop = "6px";
+barBackground.style.width = "100%";
+
+const bar = document.createElement("div");
+bar.style.background = "#55a89c";
+bar.style.borderRadius = "6px";
+bar.style.height = "12px";
+bar.style.width = (count / maxCount * 100) + "%";
+
+barBackground.appendChild(bar);
+p.appendChild(barBackground);
         countryContainer.appendChild(p);
     });
 
@@ -1893,7 +1914,8 @@ serviceContainer.innerHTML = "";
 Object.entries(serviceCounts)
     .sort((a, b) => b[1] - a[1])
     .forEach(([service, count]) => {
-        const p = document.createElement("p");
+        const p = document.createElement("div");
+p.style.marginBottom = "14px";
         p.textContent = `${service}: ${count} hakua`;
         serviceContainer.appendChild(p);
     });
