@@ -1782,6 +1782,22 @@ function updateVisitorStats() {
         row => row[1] === "search"
     ).length;
 
+    const visibilityRows = filteredRows.filter(row =>
+    row[1] === "search" &&
+    row[9] !== "" &&
+    row[10] !== "" &&
+    row[9] != null &&
+    row[10] != null
+);
+
+const premiumVisibility = visibilityRows.reduce(
+    (sum, row) => sum + (Number(row[9]) || 0), 0
+);
+
+const freeVisibility = visibilityRows.reduce(
+    (sum, row) => sum + (Number(row[10]) || 0), 0
+);
+
     const searchLanguages = {};
 
 filteredRows.forEach(row => {
