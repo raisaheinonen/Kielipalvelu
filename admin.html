@@ -1798,6 +1798,22 @@ const freeVisibility = visibilityRows.reduce(
     (sum, row) => sum + (Number(row[10]) || 0), 0
 );
 
+    const visibilityContainer =
+    document.getElementById("visibility-comparison");
+
+visibilityContainer.innerHTML = `
+    <div class="analytics-cards">
+        <div class="analytics-stat-card">
+            <strong>${premiumVisibility}</strong>
+            <span>Premium-yritysten esiintymät</span>
+        </div>
+        <div class="analytics-stat-card">
+            <strong>${freeVisibility}</strong>
+            <span>Maksuttomien yritysten esiintymät</span>
+        </div>
+    </div>
+`;
+
     const searchLanguages = {};
 
 filteredRows.forEach(row => {
