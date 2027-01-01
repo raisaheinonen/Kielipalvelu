@@ -1665,6 +1665,21 @@ const searchAnalyticsSummary = document.createElement("summary");
 searchAnalyticsSummary.textContent = "🔎 Mitä ihmiset etsivät?";
 
 searchAnalyticsSection.appendChild(searchAnalyticsSummary);
+
+    const visibilityChart = document.createElement("div");
+visibilityChart.className = "analytics-chart-card";
+
+const visibilityTitle = document.createElement("h4");
+visibilityTitle.textContent = "Premium- ja maksuttomien yritysten näkyvyys";
+
+const visibilityContent = document.createElement("div");
+visibilityContent.id = "visibility-comparison";
+
+visibilityChart.appendChild(visibilityTitle);
+visibilityChart.appendChild(visibilityContent);
+
+container.appendChild(visibilityChart);
+    
 container.appendChild(searchAnalyticsSection);
 
 searchAnalyticsSection.appendChild(searchLanguageChart);
